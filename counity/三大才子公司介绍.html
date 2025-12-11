@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三大才子公司 - 集人才、技术、创意于一体，驱动未来</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="%23e0e0e0" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #0066ff;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #0066ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1a1a1a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 通用section样式 */
+        .section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        /* 关于我们 */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            color: #0066ff;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* 服务 */
+        .services {
+            background-color: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #0066ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-card a {
+            color: #0066ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .service-card a:hover {
+            color: #0052cc;
+        }
+
+        /* 核心优势 */
+        .advantages {
+            background-color: white;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .advantage-item .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background-color: #0066ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .advantage-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .advantage-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 团队 */
+        .team {
+            background-color: #f8f9fa;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 3px solid #0066ff;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* 案例 */
+        .cases {
+            background-color: white;
+        }
+
+        .clients {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 3rem;
+            align-items: center;
+            justify-items: center;
+            margin-top: 3rem;
+        }
+
+        .client-logo {
+            width: 120px;
+            height: 60px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .client-logo:hover {
+            background-color: #0066ff;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #0066ff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: #0066ff;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 4rem 5%;
+            }
+        }
+
+        /* 滚动效果 */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">三大才子</a>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">关于我们</a></li>
+            <li><a href="#services">服务</a></li>
+            <li><a href="#team">团队</a></li>
+            <li><a href="#cases">案例</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>三大才子：集<span>人才、技术、创意</span>于一体，驱动未来</h1>
+            <p>我们是一家专注于人工智能解决方案与数字创意营销的创新公司，致力于为客户提供全方位的数字化转型服务。</p>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">了解我们的解决方案</a>
+                <a href="#contact" class="btn btn-secondary">联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section about" id="about">
+        <h2 class="section-title scroll-reveal">关于我们</h2>
+        <p class="section-subtitle scroll-reveal">三大才子象征着我们在战略、技术、创意三大核心领域的顶尖能力</p>
+        
+        <div class="about-content">
+            <div class="about-text scroll-reveal">
+                <h3>我们的故事</h3>
+                <p>三大才子公司成立于2020年，由三位在各自领域拥有深厚造诣的行业精英共同创立。公司名称寓意着我们在战略规划、技术研发和创意设计三大核心领域的卓越能力。</p>
+                <p>自成立以来，我们始终坚持以客户为中心，以创新为驱动力，为各行各业的客户提供高质量的数字化解决方案。我们的团队拥有丰富的行业经验和专业知识，能够快速响应客户需求，提供定制化的解决方案。</p>
+            </div>
+            <div class="about-text scroll-reveal">
+                <h3>我们的使命</h3>
+                <p>通过人工智能技术和数字创意，帮助企业实现数字化转型，提升核心竞争力，创造更大的商业价值。</p>
+                <p>我们相信，技术与创意的结合将改变世界，而三大才子正是这一变革的推动者和践行者。</p>
+            </div>
+        </div>
+
+        <div class="values">
+            <div class="value-item scroll-reveal">
+                <i class="fas fa-lightbulb"></i>
+                <h4>创新</h4>
+                <p>不断探索新技术、新方法，为客户提供领先的解决方案</p>
+            </div>
+            <div class="value-item scroll-reveal">
+                <i class="fas fa-users"></i>
+                <h4>协作</h4>
+                <p>团队协作，与客户紧密配合，共同实现目标</p>
+            </div>
+            <div class="value-item scroll-reveal">
+                <i class="fas fa-rocket"></i>
+                <h4>卓越</h4>
+                <p>追求卓越品质，为客户提供最优质的服务</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务 -->
+    <section class="section services" id="services">
+        <h2 class="section-title scroll-reveal">我们的服务</h2>
+        <p class="section-subtitle scroll-reveal">为客户提供全方位的数字化解决方案</p>
+        
+        <div class="services-grid">
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-brain"></i>
+                <h3>AI战略咨询</h3>
+                <p>为企业提供人工智能战略规划、技术路线设计和实施指导，帮助企业把握AI时代的发展机遇。</p>
+
+            </div>
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-code"></i>
+                <h3>定制软件开发</h3>
+                <p>基于客户需求，开发定制化的软件解决方案，包括Web应用、移动应用和企业级系统。</p>
+                <a href="#">了解更多 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-paint-brush"></i>
+                <h3>品牌数字化升级</h3>
+                <p>为企业提供品牌策划、视觉设计、数字营销等服务，提升品牌影响力和市场竞争力。</p>
+                <a href="#">了解更多 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>数据分析与洞察</h3>
+                <p>通过大数据分析，为企业提供市场洞察、客户分析和业务优化建议，助力企业决策。</p>
+                <a href="#">了解更多 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-cloud"></i>
+                <h3>云计算服务</h3>
+                <p>提供云架构设计、迁移、运维等服务，帮助企业实现业务上云，提升IT基础设施的灵活性和可靠性。</p>
+                <a href="#">了解更多 <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card scroll-reveal">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>数字化培训</h3>
+                <p>为企业员工提供数字化技能培训，包括AI技术、数据分析、数字营销等方面的课程。</p>
+                <a href="#">了解更多 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心优势 -->
+    <section class="section advantages">
+        <h2 class="section-title scroll-reveal">我们的优势</h2>
+        <p class="section-subtitle scroll-reveal">为什么选择三大才子</p>
+        
+        <div class="advantages-grid">
+            <div class="advantage-item scroll-reveal">
+                <div class="icon"><i class="fas fa-user-tie"></i></div>
+                <h3>跨界精英团队</h3>
+                <p>我们的团队成员来自不同领域，拥有丰富的行业经验和专业知识，能够为客户提供全方位的解决方案。</p>
+            </div>
+            <div class="advantage-item scroll-reveal">
+                <div class="icon"><i class="fas fa-project-diagram"></i></div>
+                <h3>端到端解决方案</h3>
+                <p>从战略规划到技术实施，从创意设计到营销推广，我们提供全流程的服务，确保客户项目的成功交付。</p>
+            </div>
+            <div class="advantage-item scroll-reveal">
+                <div class="icon"><i class="fas fa-bullseye"></i></div>
+                <h3>结果导向</h3>
+                <p>我们始终以客户的商业目标为导向，通过数据驱动的方法，确保项目能够为客户创造实际的商业价值。</p>
+            </div>
+            <div class="advantage-item scroll-reveal">
+                <div class="icon"><i class="fas fa-clock"></i></div>
+                <h3>快速响应</h3>
+                <p>我们拥有高效的项目管理流程和灵活的团队架构，能够快速响应客户需求，提供及时的支持和服务。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队风采 -->
+    <section class="section team" id="team">
+        <h2 class="section-title scroll-reveal">遇见才子们</h2>
+        <p class="section-subtitle scroll-reveal">我们的核心团队成员</p>
+        
+        <div class="team-grid">
+            <div class="team-member scroll-reveal">
+                <div class="member-avatar" style="background-image: url('./page/小朱.jpg');"></div>
+                <h3>小朱</h3>
+                <p>创始人 & CEO</p>
+                <p>10年+互联网行业经验，曾任职于顶级科技公司，擅长python爬虫，以及分析</p>
+            </div>
+            <div class="team-member scroll-reveal">
+                <div class="member-avatar" style="background-image: url('./page/小石.jpg');"></div>
+                <h3>小石</h3>
+                <p>联合创始人 & CTO</p>
+                <p>网络安全专家，白客联盟创始人之一,网络的领头羊</p>
+            </div>
+            <div class="team-member scroll-reveal">
+                <div class="member-avatar" style="background-image: url('./page/小辉.jpg');"></div>
+                <h3>小辉</h3>
+                <p>联合创始人</p>
+                <p>开发大神，具有系统，软件，网页开发等经验，java，rust,next.js领域大神</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section class="section cases" id="cases">
+        <h2 class="section-title scroll-reveal">我们的客户</h2>
+        <p class="section-subtitle scroll-reveal">与众多知名企业建立了长期合作关系</p>
+        
+        <div class="clients">
+            <div class="client-logo scroll-reveal">化腾</div>
+            <div class="client-logo scroll-reveal">马云</div>
+            <div class="client-logo scroll-reveal">马斯克</div>
+            <div class="client-logo scroll-reveal">黄仁勋</div>
+            <div class="client-logo scroll-reveal">扎克伯格</div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>三大才子公司</h3>
+                <p>集人才、技术、创意于一体，驱动未来</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 河南省永城市</p>
+                <p><i class="fas fa-phone"></i> 15703709183</p>
+                <p><i class="fas fa-envelope"></i> 2487429158@qq.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <a href="#home">首页</a>
+                <a href="#about">关于我们</a>
+                <a href="#services">服务</a>
+                <a href="#team">团队</a>
+                <a href="#cases">案例</a>
+            </div>
+            <div class="footer-section">
+                <h3>订阅通讯</h3>
+                <p>获取最新的行业资讯和公司动态</p>
+                <form action="#" style="margin-top: 1rem;">
+                    <input type="email" placeholder="您的邮箱地址" style="padding: 0.8rem; width: 100%; border: none; border-radius: 5px; margin-bottom: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">订阅</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 三大才子公司. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 滚动揭示动画
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+        function checkScrollReveal() {
+            scrollRevealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScrollReveal);
+        // 初始检查
+        checkScrollReveal();
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
